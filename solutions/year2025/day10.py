@@ -6,6 +6,7 @@ EXAMPLE_INPUT = """
 
 import re
 from itertools import combinations
+import numpy as np
 
 def flip_switches(code, buttons):
     rack = [False]*len(code)
@@ -41,5 +42,25 @@ def part1(data: str):
 
 def part2(data: str):
     """Solution for part 2."""
-    data = [line for line in data.splitlines()] 
+    A = np.array([
+        [0, 0, 0, 0, 1, 1],  # light 0
+        [0, 1, 0, 0, 0, 1],  # light 1
+        [0, 0, 1, 1, 1, 0],  # light 2
+        [1, 1, 0, 1, 0, 0],  # light 3
+    ])
+
+    b = np.array([3, 5, 4, 7])
+
+    # Solve using least squares (handles over/underdetermined systems)
+    x, residuals, rank, s = np.linalg.lstsq(A, b, rcond=None)
+
+    # Round to nearest integer (button presses must be whole numbers)
+    x_rounded = np.round(x).astype(int)
+
+    # Verify solution
+    result = A @ x_rounded
+    print(f"Button presses: {x_rounded}")
+    print(f"Result: {result}")
+    print(f"Target: {b}")
+    print(f"Match: {np.allclose(result, b)}")
     return None 

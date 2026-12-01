@@ -165,3 +165,8 @@ cython_debug/
 inputs/
 .aoc-helper.sh
 .aoc-helpers.psm1
+pyproject.toml
+.python-version
+future_development.md
+uv.lock
+.DS_Store
